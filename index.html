@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Plans</title></head>
+<body style="font-family:system-ui,-apple-system,'Microsoft YaHei',sans-serif;background:#f7f5ef;color:#1f2937;padding:24px">
+<h1>Travel Plans</h1>
+<p>手机可打开的长期行程链接。</p>
+<ul id="trips"></ul>
+<script>
+fetch('trips.json').then(r=>r.json()).then(list=>{
+  const ul=document.getElementById('trips');
+  for(const t of list){
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='./trips/'+encodeURIComponent(t.slug)+'/';
+    a.textContent=t.title;
+    li.appendChild(a); ul.appendChild(li);
+  }
+});
+</script>
+</body></html>
