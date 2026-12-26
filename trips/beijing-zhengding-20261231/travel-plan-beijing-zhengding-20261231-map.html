@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北京 + 正定 · 3 天 2 晚</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#1f2937;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+header{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 18px;background:#fff;border-bottom:1px solid #dbe3ec}
+header h1{margin:0;font-size:19px;line-height:1.3}
+header p{margin:3px 0 0;color:#64748b;font-size:12px}
+header .back{color:#1d4ed8;text-decoration:none;font-size:14px;white-space:nowrap}
+#layout{display:grid;grid-template-columns:310px 1fr;height:calc(100vh - 76px);min-height:520px}
+#side{overflow:auto;border-right:1px solid #dbe3ec;background:#fff;padding:12px}
+.controls{position:sticky;top:-12px;z-index:5;margin:-12px -12px 8px;padding:12px;background:#fff;border-bottom:1px solid #e2e8f0}
+#search{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;font-size:14px;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;margin-bottom:7px}
+.filters label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:#475569;margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
+.dot.main{background:#2563eb}.dot.backup{background:#d97706}.dot.optional{background:#047857}
+.line{display:inline-block;width:20px;height:0;border-top:3px solid #2563eb}
+.line.car{border-color:#d97706;border-top-style:solid}
+.line.foot{border-color:#2563eb;border-top-style:dashed}
+.line.train{border-color:#7c3aed;border-top-style:dashed}
+.line.flight{border-color:#64748b;border-top-style:dotted}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:6px 9px;font-size:12px;cursor:pointer}
+.actions button:hover{border-color:#93c5fd;background:#eff6ff}
+.poi{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;text-align:left}
+.poi:hover{border-color:#93c5fd;background:#eff6ff}
+.poi span{font-size:14px}.poi small{font-size:11px;color:#64748b;margin-top:2px}
+.poi[data-kind="backup"]{border-left:4px solid #d97706}
+.poi[data-kind="optional"]{border-left:4px solid #047857}
+.poi[data-kind="main"]{border-left:4px solid #2563eb}
+#map{height:100%;width:100%}
+.popup-image{display:block;max-width:220px;max-height:140px;object-fit:cover;border-radius:6px;margin:7px 0 4px}
+footer{padding:9px 18px;color:#64748b;font-size:12px;background:#fff;border-top:1px solid #dbe3ec}
+@media(max-width:760px){
+  #layout{grid-template-columns:1fr;grid-template-rows:280px 1fr;height:auto}
+  #side{border-right:0;border-bottom:1px solid #dbe3ec;max-height:280px}
+  #map{height:70vh;min-height:430px}
+  header{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>北京 + 正定 · 3 天 2 晚</h1><p>2026-12-31–2027-01-02 · 2 人</p></div>
+  <a class="back" href="travel-plan-beijing-zhengding-20261231.html">← 返回行程</a>
+</header>
+<div id="layout">
+  <aside id="side">
+    <div class="controls">
+      <input id="search" type="search" placeholder="搜索地点/路线..." autocomplete="off">
+      <div class="filters">
+        <label><input type="checkbox" data-kind="main" checked> 主线</label>
+        <label><input type="checkbox" data-kind="backup" checked> 备选</label>
+        <label><input type="checkbox" data-kind="optional" checked> 可选</label>
+      </div>
+      <div class="legend">
+        <span><i class="dot main"></i>主线点</span>
+        <span><i class="dot backup"></i>备选点</span>
+        <span><i class="dot optional"></i>可选点</span>
+        <span><i class="line foot"></i>步行</span>
+        <span><i class="line car"></i>车行</span>
+        <span><i class="line train"></i>城际</span>
+        <span><i class="line flight"></i>航班</span>
+      </div>
+      <div class="actions">
+        <button id="fitAll" type="button">适应全部</button>
+        <button id="fitVisible" type="button">适应筛选</button>
+        <button id="clearSearch" type="button">清空搜索</button>
+      </div>
+    </div>
+    <div id="poiList"></div>
+  </aside>
+  <div id="map"></div>
+</div>
+<footer>离线请用 KML/GPX 导入 Organic Maps / Google Earth；本页地图需要联网加载底图（可在左上角切换底图）。 · 路线为示意，实际导航请用 Google Maps / Apple Maps。</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  const data = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [116.508, 39.944]}, "properties": {"name": "北京朝阳站", "description": "12/31 20:35 到达", "day": "D0", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [116.3428, 39.9523]}, "properties": {"name": "北交大/酒店", "description": "31晚住宿、1号上午校园", "day": "D1", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [116.3587, 39.9258]}, "properties": {"name": "北京鲁迅博物馆", "description": "1号 9:45–11:15；免费", "day": "D1", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [116.383, 39.94]}, "properties": {"name": "什刹海/银锭桥", "description": "1号 13:20–16:40；日落", "day": "D1", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [116.322, 39.895]}, "properties": {"name": "北京西站", "description": "1号 19:14 T555", "day": "D1", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.485, 38.037]}, "properties": {"name": "石家庄站", "description": "1号 20:37 到达", "day": "D2", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.5538, 38.1616]}, "properties": {"name": "正定小商品夜市", "description": "1号晚；17:30–24:00", "day": "D2", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.576, 38.137]}, "properties": {"name": "锦江之星（正定古城隆兴寺历史文化街店）", "description": "1号晚住宿；燕赵南大街85号", "day": "D2", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.575, 38.145]}, "properties": {"name": "隆兴寺", "description": "2号上午；50元", "day": "D3", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.575, 38.132]}, "properties": {"name": "荣国府", "description": "2号上午；40元", "day": "D3", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.57, 38.128]}, "properties": {"name": "正定南城门/城墙", "description": "2号午后；免费", "day": "D3", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [114.697, 38.281]}, "properties": {"name": "石家庄正定国际机场", "description": "2号 19:30 航班；约17:00到", "day": "D3", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[116.508, 39.944], [116.3428, 39.9523]]}, "properties": {"name": "D0 朝阳站→北交大", "mode": "car", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[116.3428, 39.9523], [116.3587, 39.9258], [116.383, 39.94], [116.322, 39.895]]}, "properties": {"name": "D1 北交大→鲁迅博物馆→什刹海→北京西", "mode": "car", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[116.322, 39.895], [114.485, 38.037], [114.5538, 38.1616], [114.576, 38.137]]}, "properties": {"name": "D1 北京西→石家庄→正定夜市→酒店", "mode": "train", "kind": "main"}}, {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[114.576, 38.137], [114.575, 38.145], [114.575, 38.132], [114.57, 38.128], [114.697, 38.281]]}, "properties": {"name": "D3 酒店→隆兴寺→荣国府→南城门→机场", "mode": "car", "kind": "main"}}]};
+  const map = L.map('map', {zoomControl:true}).setView([20, 0], 2);
+  const mainTiles = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"});
+  mainTiles.addTo(map);
+  const tileOptions = {
+    'OSM HOT（默认）': mainTiles,
+    'CARTO 轻色': L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 20, attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    }),
+    'Esri 街道': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: 'Tiles &copy; Esri'
+    })
+  };
+  L.control.layers(tileOptions, null, {position: 'topleft', collapsed: true}).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+
+  // Leaflet fullscreen control
+  const Fullscreen = L.Control.extend({
+    options: {position: 'topright'},
+    onAdd: function(){
+      const div = L.DomUtil.create('div', 'leaflet-bar');
+      const a = L.DomUtil.create('a', '', div);
+      a.innerHTML = '⛶'; a.title = '全屏'; a.href = '#';
+      L.DomEvent.on(a, 'click', function(e){
+        L.DomEvent.stopPropagation(e);
+        const el = document.getElementById('map');
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (el.requestFullscreen) el.requestFullscreen();
+        setTimeout(() => map.invalidateSize(), 250);
+      });
+      return div;
+    }
+  });
+  new Fullscreen().addTo(map);
+
+  const kindColors = {main: '#2563eb', backup: '#d97706', optional: '#047857'};
+  const modeColors = {foot: '#2563eb', car: '#d97706', train: '#7c3aed', flight: '#64748b'};
+  const points = [];
+  const routes = [];
+  const list = document.getElementById('poiList');
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function kindOf(p){ return ['main','backup','optional'].includes(p.kind) ? p.kind : 'main'; }
+  function pointPopup(p){
+    let h = '<b>' + esc(p.name) + '</b>';
+    if (p.description) h += '<br>' + esc(p.description);
+    if (p.image) h += '<br><img class="popup-image" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">';
+    h += '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">在 Google Maps 打开</a>';
+    if (p.link) h += ' · <a target="_blank" rel="noopener" href="' + esc(p.link) + '">更多信息</a>';
+    return h;
+  }
+  function routePopup(p){
+    const modeName = {foot: '步行', car: '车行', train: '城际', flight: '航班'}[p.mode] || '车行';
+    return '<b>' + esc(p.name || 'Route') + '</b><br>' + esc(p.description || '') +
+      '<br>方式：' + modeName + '（示意）' +
+      '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/">打开 Google Maps</a>';
+  }
+
+  data.features.forEach(feature => {
+    const g = feature.geometry || {}, p = feature.properties || {};
+    const kind = kindOf(p);
+    if (g.type === 'Point') {
+      const [lon, lat] = g.coordinates || [0, 0];
+      const marker = L.circleMarker([lat, lon], {
+        radius: 8, color: '#fff', weight: 2, fillColor: kindColors[kind], fillOpacity: 1
+      }).bindPopup(pointPopup({...p, lat, lon}));
+      marker._kind = kind;
+      marker._search = (String(p.name || '') + ' ' + String(p.description || '')).toLowerCase();
+      marker._lat = lat; marker._lon = lon;
+      points.push({marker, p, kind, name: p.name || 'Point', day: p.day || '', search: marker._search});
+    } else if (g.type === 'LineString' || g.type === 'MultiLineString') {
+      const lines = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates];
+      lines.forEach(coords => {
+        const latlngs = (coords || []).map(c => [c[1], c[0]]);
+        const line = L.polyline(latlngs, {
+          color: modeColors[p.mode] || '#d97706', weight: 4, opacity: .8,
+          dashArray: p.mode === 'foot' ? '6 8' : (p.mode === 'train' ? '10 8' : (p.mode === 'flight' ? '2 8' : null))
+        }).bindPopup(routePopup(p));
+        line._kind = kind;
+        line._search = (String(p.name || '') + ' ' + String(p.description || '')).toLowerCase();
+        routes.push({layer: line, kind, search: line._search, name: p.name || 'Route'});
+      });
+    }
+  });
+
+  points.forEach((pt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'poi'; btn.dataset.kind = pt.kind;
+    btn.innerHTML = '<span>' + esc(pt.name) + '</span>' + (pt.day ? '<small>' + esc(pt.day) + '</small>' : '');
+    btn.addEventListener('click', () => {
+      map.setView([pt.marker._lat, pt.marker._lon], 13, {animate:true});
+      pt.marker.openPopup();
+    });
+    list.appendChild(btn);
+    pt.btn = btn;
+  });
+
+  function filters(){
+    const checked = {};
+    document.querySelectorAll('.filters input').forEach(inp => checked[inp.dataset.kind] = inp.checked);
+    return {checked, q: document.getElementById('search').value.trim().toLowerCase()};
+  }
+  function visible(pt, f){ return f.checked[pt.kind] && (!f.q || pt.search.includes(f.q)); }
+  function applyFilters(){
+    const f = filters();
+    points.forEach(pt => {
+      const show = visible(pt, f);
+      if (show && !map.hasLayer(pt.marker)) pt.marker.addTo(map);
+      if (!show && map.hasLayer(pt.marker)) map.removeLayer(pt.marker);
+      pt.btn.style.display = show ? '' : 'none';
+    });
+    routes.forEach(r => {
+      const show = f.checked[r.kind] && (!f.q || r.search.includes(f.q));
+      if (show && !map.hasLayer(r.layer)) r.layer.addTo(map);
+      if (!show && map.hasLayer(r.layer)) map.removeLayer(r.layer);
+    });
+  }
+  function fitPoints(list){
+    if (!list.length) return;
+    const bounds = L.latLngBounds(list.map(pt => [pt.marker._lat, pt.marker._lon]));
+    map.fitBounds(bounds, {padding:[24,24], maxZoom:14});
+  }
+  document.querySelectorAll('.filters input, #search').forEach(el => el.addEventListener('input', applyFilters));
+  document.getElementById('fitAll').addEventListener('click', () => fitPoints(points));
+  document.getElementById('fitVisible').addEventListener('click', () => fitPoints(points.filter(pt => {
+    const f = filters(); return visible(pt, f);
+  })));
+  document.getElementById('clearSearch').addEventListener('click', () => {
+    document.getElementById('search').value = ''; applyFilters();
+  });
+  applyFilters();
+  fitPoints(points);
+})();
+</script>
+</body>
+</html>
