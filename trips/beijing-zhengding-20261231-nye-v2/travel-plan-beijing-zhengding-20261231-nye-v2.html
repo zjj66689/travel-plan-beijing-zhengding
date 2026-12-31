@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北京 + 正定 · 跨年特别版 v2 · 12/31 今晚</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#1f2937;--muted:#64748b;--card:#fff;--line:#dbe3ec;--blue:#1d4ed8;--blue-soft:#eff6ff;--orange:#b45309;--maxw:1040px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0;z-index:60}
+#mobilebar{display:none;position:sticky;top:0;z-index:50;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+#mobilebar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:15px}
+#mobilebar .title{font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sidebar{position:fixed;top:0;left:0;width:300px;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:22px 16px 30px;z-index:40}
+#sidebar h2{font-size:15px;margin:0 0 8px;color:var(--muted);letter-spacing:.03em}
+#sidebar a{display:block;padding:7px 10px;border-radius:8px;color:#334155;text-decoration:none;font-size:14px;line-height:1.4}
+#sidebar a:hover{background:#f1f5f9;color:var(--blue)}
+#sidebar a.active{background:var(--blue-soft);color:var(--blue);font-weight:700}
+#sidebar .hint{font-size:12px;color:var(--muted);margin:12px 4px 0;line-height:1.5}
+#sidebar .backtop{display:inline-block;margin:14px 4px 0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+#sidebar .sidebtn{display:block;width:100%;margin:10px 0 0;padding:8px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:var(--blue);font-size:13px;cursor:pointer;text-align:left}
+.checkpanel{margin:16px 4px 0;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}
+.checkline{display:flex;justify-content:space-between;font-size:12px;color:#334155;font-weight:700}
+#checkBar{width:100%;height:7px;margin:7px 0;accent-color:var(--blue)}
+.checkpanel button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;font-size:12px;cursor:pointer;margin:3px 4px 0 0}
+main{margin-left:300px;padding:28px 36px 90px;min-height:100vh}
+#content{max-width:var(--maxw);margin:0 auto;background:var(--card);padding:30px 42px 46px;border:1px solid #e8edf3;border-radius:16px;box-shadow:0 8px 30px rgba(15,23,42,.04)}
+#content h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+#content h2{font-size:22px;line-height:1.35;margin:46px 0 14px;padding-top:18px;border-top:2px solid #e2e8f0}
+#content h3{font-size:18px;margin:30px 0 10px}
+#content h4{font-size:16px;margin:24px 0 8px}
+#content p{margin:10px 0}
+#content a{color:var(--blue)}
+#content img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:12px 0 4px}
+#content table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:14px 0 18px;font-size:14px}
+#content th,#content td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;min-width:90px}
+#content th{background:#f8fafc;text-align:left}
+#content blockquote{margin:14px 0;padding:10px 14px;background:#f8fafc;border-left:4px solid #94a3b8;color:#475569}
+#content code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:.9em}
+#content pre{overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px}
+#content hr{border:0;border-top:1px solid #e2e8f0;margin:26px 0}
+#content li{margin:3px 0}
+#content .task-item{list-style:none;margin-left:-18px;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+#content .task-check{margin-top:5px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 auto}
+#content .task-item.done,#content .task-item.done>span{color:var(--muted);text-decoration:line-through}
+body.hide-done .task-item.done{display:none}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:55;border:0;border-radius:12px;background:var(--blue);color:#fff;padding:11px 14px;font-size:15px;box-shadow:0 4px 14px rgba(29,78,216,.35);display:none;cursor:pointer}
+#overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:35}
+body.menu-open #overlay{display:block}
+.modal{display:none;position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.58);align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.modal-box{width:min(1120px,97vw);height:92vh;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.modal-head button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.modal-box iframe{width:100%;height:100%;border:0;background:#fff}
+@media (max-width:980px){
+  #mobilebar{display:flex}
+  #sidebar{transform:translateX(-105%);transition:transform .2s ease;width:min(86vw,320px)}
+  body.menu-open #sidebar{transform:none}
+  main{margin-left:0;padding:14px 10px 80px}
+  #content{padding:20px 16px 30px;border-radius:12px}
+  #content h1{font-size:23px}
+  #content h2{font-size:19px;margin-top:36px}
+  #toTop{right:12px;bottom:14px}
+}
+@media print{
+  #sidebar,#mobilebar,#toTop,#progress,#overlay{display:none!important}
+  main{margin:0;padding:0}
+  #content{border:0;box-shadow:none;padding:0;max-width:none}
+  body{background:#fff}
+  a{color:inherit;text-decoration:none}
+  #content h2{page-break-after:avoid}
+  #content table{display:table}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="mobilebar"><button id="menuToggle">☰ 目录</button><span class="title">北京 + 正定 · 3 天 2 晚 · 情侣自由行</span><button class="mapOpen" type="button">🗺️ 地图</button> <button id="topToggle">↑ 顶部</button></div>
+<nav id="sidebar" aria-label="章节目录">
+  <h2>🧭 目录</h2>
+  <a href="#_1" data-target="_1">目录</a>
+<a href="#1" data-target="1">1. 速览</a>
+<a href="#2" data-target="2">2. 票务与时间轴</a>
+<a href="#weather" data-target="weather">2.1 天气预报</a>
+<a href="#3" data-target="3">3. 逐日行程</a>
+<a href="#4" data-target="4">4. 景点</a>
+<a href="#5" data-target="5">5. 酒店</a>
+<a href="#6" data-target="6">6. 正定夜市/美食</a>
+<a href="#7" data-target="7">7. 拍照/社媒攻略</a>
+<a href="#8" data-target="8">8. 交通与行李</a>
+<a href="#9" data-target="9">9. 预算</a>
+<a href="#10" data-target="10">10. 安全</a>
+<a href="#11" data-target="11">11. 出发前检查</a>
+<a href="#12" data-target="12">12. 来源</a>
+  
+  <button class="mapOpen sidebtn" type="button">🗺️ 互动地图</button>
+  <a class="backtop" href="#top">↑ 返回顶部</a>
+  <div class="checkpanel">
+    <div class="checkline"><span>☑ 清单进度</span><span id="checkProgress">0 / 0</span></div>
+    <progress id="checkBar" value="0" max="0"></progress>
+    <button id="checkReset" type="button">重置已勾选</button>
+    <button id="hideDone" type="button">隐藏已完成</button>
+  </div>
+  <p class="hint">HTML 2.2 · 点击左侧条目跳转；手机上点左上角“目录”。勾选进度会保存在本机浏览器里。</p>
+</nav>
+<div id="overlay"></div>
+<main>
+  <div id="top"></div>
+  <div id="content"><h1 id="3-2">北京 + 正定 · 跨年特别版 v2</h1>
+<p><strong>2026-12-31（周四）晚 — 2027-01-02（周六）</strong></p>
+<blockquote><p><strong>12/31 14:21 更新：</strong>今晚 22:00 体感约 -15°C；北京坊活动 22:30 开始；长巷里 21:00 关、德云社 19:30 开场，赶不上。保利/门空间/BlueNote 以票务页为准。</p></blockquote>
+<blockquote>
+<p><strong>工具</strong>：<a href="travel-plan-beijing-zhengding-20261231-nye-v2.html">HTML 导航版</a> ｜ <a href="travel-plan-beijing-zhengding-20261231-nye-v2-mobile.html">手机单文件版</a> ｜ <a href="travel-plan-beijing-zhengding-20261231-map.html">互动地图</a></p>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#m1">速览</a></li>
+<li><a href="#m2">票务与时间轴</a></li>
+<li><a href="#m3">逐日行程</a></li>
+<li><a href="#m4">景点</a></li>
+<li><a href="#m5">酒店</a></li>
+<li><a href="#m6">正定夜市/美食</a></li>
+<li><a href="#m7">拍照/社媒攻略</a></li>
+<li><a href="#m8">交通与行李</a></li>
+<li><a href="#m9">预算</a></li>
+<li><a href="#m10">安全</a></li>
+<li><a href="#m11">出发前检查</a></li>
+<li><a href="#m12">来源</a></li>
+</ol>
+<p><a id="m1"></a></p>
+<h2 id="1">1. 速览</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人员</td>
+<td>2 人，情侣；你（北交大学生）+ 对象（20 岁，大三）</td>
+</tr>
+<tr>
+<td>跨年</td>
+<td><strong>12/31 20:35 北京朝阳站到达</strong> → 放行李 → <strong>西兴隆街/北京坊跨年</strong></td>
+</tr>
+<tr>
+<td>1/1</td>
+<td>上午北交大 + 鲁迅博物馆；中午<strong>潇湘阁</strong>；下午什刹海；<strong>19:14 T555 北京西→石家庄</strong></td>
+</tr>
+<tr>
+<td>1/1 晚</td>
+<td>20:37 到石家庄；打车去正定；21:30 晚餐夜市</td>
+</tr>
+<tr>
+<td>住宿</td>
+<td>31 晚：北交大附近（已订，名字待补）；1 晚：<strong>锦江之星（正定古城隆兴寺历史文化街店）</strong>，燕赵南大街 85 号</td>
+</tr>
+<tr>
+<td>2/2</td>
+<td>隆兴寺—荣国府—南城门；<strong>17:00 前到正定机场</strong>；<strong>19:30 航班</strong></td>
+</tr>
+<tr>
+<td>预算</td>
+<td>不设限；本方案按 2 人舒适档给区间</td>
+</tr>
+<tr>
+<td>关键取舍</td>
+<td>1/1 什刹海只留 3 小时，必须 16:45 离开回酒店取行李；否则赶不上 T555</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话：</strong> 31 晚接站住学校；1 号白天把北交大、鲁迅博物馆、什刹海串起来，19:14 高铁去石家庄；晚上正定夜市；2 号古城半日 + 机场。</p>
+<p><a id="m2"></a></p>
+<h2 id="2">2. 票务与时间轴</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事项</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12/31 20:35</td>
+<td>到北京朝阳站</td>
+<td>你接站；打车去北交大附近</td>
+</tr>
+<tr>
+<td>1/1 09:00–16:30</td>
+<td>鲁迅博物馆</td>
+<td><strong>免费，无需预约</strong>；1/1 元旦按 9:00–17:00（16:30 停止入馆）参考；周一闭馆 [2]</td>
+</tr>
+<tr>
+<td>1/1 19:14–20:37</td>
+<td><strong>T555 北京西→石家庄</strong></td>
+<td>你确认的班次；需以票面为准 [1]</td>
+</tr>
+<tr>
+<td>1/1 21:30–23:30</td>
+<td>正定小商品夜市</td>
+<td>华安西路 37 号；17:30–24:00 [7]</td>
+</tr>
+<tr>
+<td>1/2 19:30</td>
+<td><strong>正定机场航班</strong></td>
+<td>建议 17:00–17:30 到机场；机场距古城约 27km/40min [9]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>1/1 <strong>午饭选潇湘阁（枫蓝国际购物中心店）</strong>：西直门北大街 32 号枫蓝国际 2 层 210；对象想吃湘菜；人均约 ¥78；<strong>偏辣，可点微辣/免辣；1/1 建议提前订位/取号</strong> [11]。</li>
+<li>31 晚酒店你已订，<strong>名字待发</strong>；先按“北交大附近”排。若酒店离学校步行超过 20 分钟，31 晚到店和 1 号取行李时间要重算。</li>
+</ul>
+<h3 id="weather">2.1 天气预报（12/31–1/2）</h3>
+<p><b>来源：</b>Open-Meteo；<b>查询：</b>2026-12-28 16:47（Asia/Shanghai）。<b>预报会变，出发前 24–48 小时复查</b>；当前无降水，主要风险是低温和大风。</p>
+<table>
+<thead><tr><th>日期</th><th>城市/场景</th><th>天气</th><th>高/低°C</th><th>降水</th><th>风/阵风km/h</th><th>日出/日落</th><th>关键时段体感</th></tr></thead>
+<tbody>
+<tr><td>12/31</td><td>北京（接站/跨年）</td><td>阴</td><td>1.6/-11.7</td><td>0%</td><td>26/60</td><td>07:35/16:58</td><td>22:00：-10.6，体感 <b>-16.1°C</b></td></tr>
+<tr><td>1/1</td><td>北京（校园/什刹海/北京西）</td><td>晴间多云</td><td>-3.7/-14.1</td><td>0%</td><td>10/27</td><td>07:36/16:59</td><td>16:00：-4.6，体感 <b>-10.1°C</b>；19:00：体感 -11.2°C</td></tr>
+<tr><td>1/1</td><td>正定（夜市）</td><td>晴</td><td>0.7/-9.3</td><td>0%</td><td>12/26</td><td>07:37/17:11</td><td>21:00：-4.7，体感 <b>-9.7°C</b></td></tr>
+<tr><td>1/2</td><td>正定古城（隆兴寺/荣国府）</td><td>晴</td><td>3.9/-6.9</td><td>0%</td><td>11/24</td><td>07:37/17:12</td><td>09:00：-4.9，体感 <b>-9.1°C</b>；17:00：体感 -4.3°C</td></tr>
+<tr><td>1/2</td><td>正定机场</td><td>晴</td><td>4.6/-9.4</td><td>0%</td><td>14/24</td><td>07:38/17:11</td><td>17:00：-0.5，体感 <b>-5.4°C</b>；19:00：体感 -6.8°C</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>31 晚跨年</b>：22:00 体感 -16°C、阵风可达 60km/h；北京坊/前门外每 30–40 分钟进室内，暖宝宝/帽子/手套/长款羽绒；回酒店车提前叫。</li>
+<li><b>1/1 北京</b>：最低 -14°C，是三天最冷；上午校园/鲁迅博物馆多进室内；<b>16:00 什刹海体感 -10°C</b>，日落 16:59，16:40 必须收；T555 19:14，候车别在外吹风。</li>
+<li><b>1/2 正定</b>：09:00 隆兴寺体感 -9°C；下午回机场 17:00 体感 -5.4°C、19:00 风 13km/h；无降水，但风冷，机场外不逗留。</li>
+<li><b>穿衣影响</b>：31 晚/1 号把呢大衣改成“长款羽绒+保暖内衣+加绒裤+帽子/手套/暖宝宝”；呢大衣只做室内/短时拍照外层；鞋要防滑，不穿高跟。</li>
+<li><b>没有降水</b>：当前预报 0mm，但风大、体感低；仍带围巾/手套，雨具可不带。</li>
+</ul>
+<h3 id="nye">2.2 今晚跨年活动（12/31）</h3>
+<p>你 20:35 才到北京朝阳站，所以 <b>长巷里 LANCY（21:00 关）</b>、<b>德云社三庆园（19:30 开场）</b>赶不上；今晚在 <b>北京坊/西兴隆街</b> 选一个室内活动最稳。</p>
+<table>
+<thead><tr><th>活动</th><th>地点</th><th>时间</th><th>票价</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td><b>北京保利跨年盛典</b></td><td>北京坊 C1 区 B1-B2 层</td><td>22:30</td><td>¥114–376</td><td>室内、倒计时、合唱/演唱会；推荐最稳 [20]</td></tr>
+<tr><td><b>门空间 2027 跨年狂欢</b></td><td>北京坊商业街二期东侧</td><td>22:30–00:30</td><td>¥128–380</td><td>派对/蹦迪；第二场为正式倒计时 [21]</td></tr>
+<tr><td><b>BlueNote 霓好 2027</b></td><td>前门东大街 23 号</td><td>22:15 入场 / 23:00 开演</td><td>票务页为准</td><td>爵士/演出；结束后较晚，别再排十条 [22]</td></tr>
+<tr><td><b>十条 TIAO</b></td><td>西兴隆街 40 号</td><td>18:00–02:00</td><td>消费</td><td>胡同酒吧；活动后喝一杯 [15]</td></tr>
+<tr><td><b>长巷里 LANCY</b></td><td>施兴胡同 27 号</td><td>10:00–21:00</td><td>免费空间</td><td>21:00 关；你们赶不上，明后天可补 [23]</td></tr>
+<tr><td><b>德云社三庆园</b></td><td>前门大栅栏街 18 号</td><td>12/31–1/3；19:30 晚场</td><td>¥50–480</td><td>19:30 开场；20:35 才到，赶不上 [24]</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>推荐（有票）</b>：22:30 保利或门空间 → 00:30 北平花园迟晚餐 → 01:15 十条 TIAO → 02:20 回酒店。保利/门空间二选一，不要两边跑。</li>
+<li><b>不买票路线</b>：22:05 北平花园晚餐 → 22:55 西兴隆街/十条 → 23:30 北京坊/前门 → 00:20 回酒店；比有票路线早一小时回。</li>
+<li><b>BlueNote 路线</b>：23:00 演出，散场后直接回酒店；不要再加十条，2 人太晚。</li>
+<li><b>取舍</b>：今晚体感约 -15°C，室内活动优先；西兴隆街只保留“十条+街上灯饰”，长巷里和德云社不硬塞。</li>
+</ul>
+<p><a id="m3"></a></p>
+<h2 id="3">3. 逐日行程</h2>
+<p><img alt="D0 到达北京" src="travel-assets/beijing-zhengding/map-d0.png"></p>
+<h3 id="d01231">D0｜12/31（周四）北京朝阳站 → 酒店 → 北京坊/西兴隆街跨年（今晚特别版）</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>在哪/做什么</th>
+<th>为什么/介绍</th>
+<th>怎么走</th>
+<th>附近补给</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20:35–21:20</td>
+<td>北京朝阳站接站 → 31 晚酒店</td>
+<td>先放行李；今晚重点在跨年，不先逛街</td>
+<td>打车约 35–50 分钟；2 人带行李别折腾地铁</td>
+<td>车站便利店/水</td>
+</tr>
+<tr>
+<td>21:20–21:35</td>
+<td>放行李/入住</td>
+<td>只带小包去跨年；确认回酒店时间；今晚 22:00 体感约 -15°C</td>
+<td>酒店</td>
+<td>酒店前台</td>
+</tr>
+<tr>
+<td>21:35–22:05</td>
+<td>酒店 → 北京坊</td>
+<td>31 晚酒店未发名字；按北交大附近算 20–30 分钟；如果酒店在前门/西兴隆街，20:55 就能到</td>
+<td>打车 20–30 分钟</td>
+<td>便利店/咖啡</td>
+</tr>
+<tr>
+<td>22:05–22:30</td>
+<td>北京坊入场/买热饮</td>
+<td>先确认活动入口和票；22:30 场次不要迟到</td>
+<td>北京坊商业街</td>
+<td>便利店/热饮</td>
+</tr>
+<tr>
+<td>22:30–00:30</td>
+<td><strong>跨年活动（二选一：保利 / 门空间）</strong></td>
+<td>保利：北京坊 C1 区 B1-B2；门空间：北京坊二期东侧；BlueNote 23:00 演出可替换</td>
+<td>北京坊内步行</td>
+<td>场内/便利店</td>
+</tr>
+<tr>
+<td>00:30–01:15</td>
+<td><strong>迟晚餐：北平花园（北京坊）</strong></td>
+<td>11:00–02:00；活动后补一顿；别空肚子喝酒</td>
+<td>北京坊西区 5 号楼 4 层</td>
+<td>北京坊/便利店</td>
+</tr>
+<tr>
+<td>01:15–01:50</td>
+<td><strong>西兴隆街 / 十条 TIAO</strong></td>
+<td>西兴隆街 40 号；18:00–02:00；跨年酒单以店为准</td>
+<td>北京坊步行 10–15 分钟</td>
+<td>十条 TIAO/为水咖啡</td>
+</tr>
+<tr>
+<td>01:50–02:20</td>
+<td>回 31 晚酒店</td>
+<td>1 号 09:00 校园；别熬到太晚；提前叫车</td>
+<td>打车 20–30 分钟</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>31晚气温：</strong>22:00 体感 -16°C，阵风可达 60km/h；北京坊/前门每 30–40 分钟进室内，回酒店车提前叫。</p>
+<p><img alt="D1 北京" src="travel-assets/beijing-zhengding/map-d1-beijing.png"></p>
+<h3 id="d111-t555">D1｜1/1（周五）北交大 → 鲁迅博物馆 → 午饭 → 什刹海 → 北京西 → T555</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>在哪/做什么</th>
+<th>为什么/介绍</th>
+<th>怎么走</th>
+<th>附近补给</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:30–09:00</td>
+<td>早餐 + 退房/寄存行李</td>
+<td>31 晚酒店退房；把大行李寄存在前台，只带小包逛</td>
+<td>酒店内/前台</td>
+<td>便利店/咖啡</td>
+</tr>
+<tr>
+<td>09:00–10:00</td>
+<td><strong>北京交通大学校园</strong></td>
+<td>你的学校，带她逛：南门、图书馆、思源楼、校园主路；拍情侣照</td>
+<td>校内步行；访客按学校规定预约/登记</td>
+<td>校内便利店、咖啡</td>
+</tr>
+<tr>
+<td>10:00–10:20</td>
+<td>去鲁迅博物馆</td>
+<td>校园到博物馆约 2km</td>
+<td>打车 10–15 分钟（首选）；公交备选</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10:20–11:25</td>
+<td><strong>北京鲁迅博物馆</strong></td>
+<td>鲁迅故居+生平陈列馆；免费；小而精；适合安静拍照</td>
+<td>阜成门内宫门口二条 19 号；安检入馆 [2]</td>
+<td>馆内/附近便利店</td>
+</tr>
+<tr>
+<td>11:25–11:40</td>
+<td>去枫蓝国际/潇湘阁</td>
+<td>午饭选潇湘阁（对象想吃湘菜）[11]</td>
+<td>从鲁迅博物馆打车 10–15 分钟；枫蓝国际 2 层 210</td>
+<td>枫蓝国际/便利店</td>
+</tr>
+<tr>
+<td>11:40–13:00</td>
+<td><strong>午饭：潇湘阁（枫蓝国际购物中心店）</strong></td>
+<td>对象想吃；湘菜；人均约 ¥78；<strong>2 人点单：小炒黄牛肉/小炒肉 + 莴笋丝 + 豆皮 + 2 碗米饭</strong>（3 菜 1 饭，别点太多）；偏辣，点微辣/免辣；1/1 提前订位/取号 [11]</td>
+<td>西直门北大街 32 号枫蓝国际 2 层 210；步行/打车 [11]</td>
+<td>枫蓝国际/便利店</td>
+</tr>
+<tr>
+<td>13:00–13:20</td>
+<td>去什刹海（行李已寄存）</td>
+<td>你已经提前买捏捏；1 号不绕凯德 MALL；直接去湖边</td>
+<td>打车 15–20 分钟；或地铁到什刹海站</td>
+<td>便利店/咖啡</td>
+</tr>
+<tr>
+<td>13:20–16:40</td>
+<td><strong>什刹海/银锭桥/烟袋斜街/后海</strong></td>
+<td>老北京湖景+胡同；<strong>16:40 左右日落</strong>，银锭桥拍剪影；人多但出片</td>
+<td>8 号线什刹海站 A2；银锭桥→烟袋斜街→后海</td>
+<td>咖啡、糖葫芦、便利店</td>
+</tr>
+<tr>
+<td>16:40–16:50</td>
+<td>离开什刹海</td>
+<td>必须留足取行李和去北京西的时间</td>
+<td>打车回酒店 20 分钟</td>
+<td>—</td>
+</tr>
+<tr>
+<td>16:50–17:15</td>
+<td>酒店取行李</td>
+<td>拿到 2 人行李，确认充电宝/身份证/车票</td>
+<td>酒店</td>
+<td>酒店</td>
+</tr>
+<tr>
+<td>17:15–17:45</td>
+<td>酒店 → <strong>北京西站</strong></td>
+<td>8km；下午可能堵</td>
+<td>打车 20–30 分钟；地铁备选</td>
+<td>车站便利店</td>
+</tr>
+<tr>
+<td>17:45–18:30</td>
+<td>北京西站进站/晚餐</td>
+<td>晚饭在车站解决，正定夜市留肚子</td>
+<td>安检、候车</td>
+<td>车站餐饮</td>
+</tr>
+<tr>
+<td>19:14–20:37</td>
+<td><strong>T555 北京西→石家庄</strong></td>
+<td>1h23；到站后打车去正定</td>
+<td>票面为准 [1]</td>
+<td>车站/车上</td>
+</tr>
+<tr>
+<td>20:37–21:20</td>
+<td>石家庄站 → <strong>锦江之星（正定古城隆兴寺历史文化街店）</strong></td>
+<td>18km；先放行李再逛夜市</td>
+<td>打车 30–40 分钟</td>
+<td>酒店前台</td>
+</tr>
+<tr>
+<td>21:20–21:35</td>
+<td>酒店入住</td>
+<td>确认 2 号早餐/退房/寄存</td>
+<td>步行</td>
+<td>酒店</td>
+</tr>
+<tr>
+<td>21:35–23:30</td>
+<td><strong>正定小商品夜市</strong></td>
+<td>华安西路 37 号；17:30–24:00；4 楼停车场俯瞰机位；晚餐+小吃</td>
+<td>酒店打车约 10 分钟 [7]</td>
+<td>夜市/便利店</td>
+</tr>
+<tr>
+<td>23:30–23:45</td>
+<td>回酒店</td>
+<td>2 号 08:30 出发</td>
+<td>打车 10 分钟</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="D1 夜间" src="travel-assets/beijing-zhengding/map-d1-night.png"></p>
+<h3 id="d212">D2｜1/2（周六）正定古城 → 正定机场</h3>
+<p><img alt="D2 正定" src="travel-assets/beijing-zhengding/map-d2.png"></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>在哪/做什么</th>
+<th>为什么/介绍</th>
+<th>怎么走</th>
+<th>附近补给</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:00–08:30</td>
+<td>早餐/退房</td>
+<td>先退房、行李寄存前台</td>
+<td>酒店</td>
+<td>酒店/街边早餐</td>
+</tr>
+<tr>
+<td>08:30–10:30</td>
+<td><strong>隆兴寺</strong></td>
+<td>正定必看；宋代古建/摩尼殿/大悲阁；50 元；2h</td>
+<td>酒店步行约 0.3km [4]</td>
+<td>景区/附近便利店</td>
+</tr>
+<tr>
+<td>10:30–12:00</td>
+<td><strong>荣国府/宁荣街</strong></td>
+<td>红楼梦取景地；明清仿古建筑；40 元；1.5h</td>
+<td>打车 5–10 分钟/步行</td>
+<td>景区小吃</td>
+</tr>
+<tr>
+<td>12:00–13:00</td>
+<td>午餐：正定古城</td>
+<td>郝家排骨/马家鸡/八大碗/饸饹；2 人点 2–3 样</td>
+<td>古城内步行</td>
+<td>餐馆</td>
+</tr>
+<tr>
+<td>13:00–14:30</td>
+<td><strong>正定南城门/城墙/阳和楼</strong></td>
+<td>免费；登城墙看古城；拍照</td>
+<td>步行/打车 5 分钟</td>
+<td>便利店/咖啡</td>
+</tr>
+<tr>
+<td>14:30–15:15</td>
+<td>回酒店取行李</td>
+<td>2 人行李；确认机票/证件</td>
+<td>打车/步行</td>
+<td>酒店</td>
+</tr>
+<tr>
+<td>15:15–16:00</td>
+<td>酒店 → <strong>正定机场</strong></td>
+<td>27km；留 40 分钟</td>
+<td>打车 35–45 分钟；机场大巴备选</td>
+<td>车站</td>
+</tr>
+<tr>
+<td>16:00–17:00</td>
+<td>机场值机/安检/晚餐</td>
+<td>19:30 航班；建议 17:30 前到；先看登机口</td>
+<td>机场</td>
+<td>机场餐饮</td>
+</tr>
+<tr>
+<td>19:30</td>
+<td>航班起飞</td>
+<td>你的返程未提；送机后如需回北京，单独排机场→石家庄站/北京西</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>取舍：</strong> 2 号上午只排隆兴寺+荣国府，不排四塔全逛，否则赶机场太紧。若她航班早到/安检慢，15:45 前必须上车。</p>
+<p><a id="m4"></a></p>
+<h2 id="4">4. 景点</h2>
+<h3 id="41">4.1 北京交通大学</h3>
+<p><img alt="北京交通大学" src="travel-assets/beijing-zhengding/photos/bjtu.jpg"></p>
+<ul>
+<li><strong>是什么</strong>：你的学校；带她走校园主路、图书馆、思源楼、南门；冬天树影和建筑线适合拍情侣照 [3]。</li>
+<li><strong>为什么</strong>：这是你们这次“来找你玩”的核心记忆点；校园比景区更私人。</li>
+<li><strong>时间</strong>：08:30–09:30；<strong>访客是否可进/预约以学校规定为准</strong>；带好你的校园卡。</li>
+<li><strong>拍照</strong>：南门、图书馆前、思源楼、校园林荫路；早上逆光拍人像。</li>
+<li><strong>注意</strong>：教学区安静；别进教室/实验室；访客登记按学校要求。</li>
+</ul>
+<h3 id="42">4.2 北京鲁迅博物馆</h3>
+<p><img alt="北京鲁迅博物馆" src="travel-assets/beijing-zhengding/photos/luxun.jpg"></p>
+<ul>
+<li><strong>是什么</strong>：鲁迅故居+生平陈列馆；阜成门内宫门口二条 19 号；首批国家一级博物馆 [2]。</li>
+<li><strong>为什么</strong>：免费、安静、室内；她喜欢“溜达+出片”，这里适合慢看和拍故居小院。</li>
+<li><strong>时间/门票</strong>：免费，无需预约；1/1 元旦参考 9:00–17:00，16:30 停止入馆；周一闭馆；以官方当天为准 [2]。</li>
+<li><strong>怎么走</strong>：北交大打车 10–15 分钟；地铁 2 号线阜成门站步行。</li>
+<li><strong>注意</strong>：馆内保持安静；不要开闪光灯；节假日可能排队。</li>
+</ul>
+<h3 id="43">4.3 什刹海</h3>
+<p><img alt="什刹海" src="travel-assets/beijing-zhengding/photos/shichahai.jpg"></p>
+<ul>
+<li><strong>是什么</strong>：前海/后海/西海+胡同；银锭桥、烟袋斜街、后海；老北京水岸。</li>
+<li><strong>为什么</strong>：免费、开阔、日落好；比南锣鼓巷更适合慢慢走和拍照。</li>
+<li><strong>时间</strong>：13:45–16:40；<strong>16:40 日落前后</strong>在银锭桥拍逆光；人多。</li>
+<li><strong>怎么走</strong>：地铁 8 号线什刹海站 A2；或打车到银锭桥。</li>
+<li><strong>注意</strong>：不要走冰面；湖边风大；包放身前；16:45 必须走。</li>
+</ul>
+<h3 id="44">4.4 正定小商品夜市</h3>
+<p><img alt="正定小商品夜市" src="travel-assets/beijing-zhengding/photos/zhengding-night.jpg"></p>
+<ul>
+<li><strong>是什么</strong>：正定小商品城南侧夜市；华安西路 37 号 [6]；17:30–24:00；小吃/小商品/烟火气 [7]。</li>
+<li><strong>为什么</strong>：你明确想吃正定夜市；1 号晚 21:35 到，仍然营业；4 楼停车场能俯拍夜市全景。</li>
+<li><strong>吃什么</strong>：郝家排骨、马家鸡、崩肝、热切丸子、正定八大碗、饸饹、烧麦；2 人分着买。</li>
+<li><strong>注意</strong>：现金/扫码；手机放前袋；不要一次买太多；23:30 回酒店。</li>
+</ul>
+<h3 id="45">4.5 隆兴寺</h3>
+<p><img alt="正定隆兴寺" src="travel-assets/beijing-zhengding/photos/longxing.jpg"></p>
+<ul>
+<li><strong>是什么</strong>：正定古城核心寺院，宋代建筑群；摩尼殿、大悲阁；门票 50 元 [4]。</li>
+<li><strong>为什么</strong>：2 号上午最值得看的一站；离酒店 0.3km；古建/佛像/院落都出片。</li>
+<li><strong>时间</strong>：08:30–10:30；2h；冬季室内外温差，穿脱方便。</li>
+<li><strong>注意</strong>：寺院礼仪；不触摸文物；不喧哗；按现场开放为准。</li>
+</ul>
+<h3 id="46">4.6 荣国府 / 正定南城门</h3>
+<p><img alt="正定荣国府" src="travel-assets/beijing-zhengding/photos/rongguo.jpg"></p>
+<ul>
+<li><strong>荣国府</strong>：87 版《红楼梦》取景地；明清仿古建筑；门票 40 元 [5]；1.5h。</li>
+<li><strong>南城门/城墙</strong>：免费；登城墙看古城；阳和楼；下午光线好；1h。</li>
+<li><strong>取舍</strong>：时间紧就“隆兴寺+荣国府”，城墙看 20 分钟；不要四塔全跑。</li>
+</ul>
+<p><a id="m5"></a></p>
+<h2 id="5">5. 酒店</h2>
+<blockquote>
+<p>你已订：<strong>31 晚北交大附近（名字待补）</strong>、<strong>1 晚锦江之星（正定古城隆兴寺历史文化街店）</strong>。以下为备选/替换，价格为参考，以预订页为准。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>酒店</th>
+<th>位置/适合</th>
+<th>参考</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>锦江之星（正定古城隆兴寺历史文化街店）</strong></td>
+<td>燕赵南大街 85 号；<strong>已订</strong>；近隆兴寺/开元寺；夜市打车约 10 分钟 [8]</td>
+<td>已订</td>
+<td><a href="https://hotel.bestwehotel.com/HotelDetail/?hotelId=JJJD1690291">官网</a></td>
+</tr>
+<tr>
+<td>北京西直门智选假日酒店</td>
+<td>西直门/北交大附近；31 晚备选</td>
+<td>约 ¥500–700/间夜</td>
+<td>以预订页为准</td>
+</tr>
+<tr>
+<td>汉庭酒店（北京西直门店）</td>
+<td>经济；近地铁/学校</td>
+<td>约 ¥300–400</td>
+<td>以预订页为准</td>
+</tr>
+<tr>
+<td>全季酒店（北京西直门店）</td>
+<td>中档；干净/安静</td>
+<td>约 ¥400–600</td>
+<td>以预订页为准</td>
+</tr>
+<tr>
+<td>维也纳国际酒店（正定古城店）</td>
+<td>正定古城备选；近景区</td>
+<td>约 ¥300–500</td>
+<td>以预订页为准</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>31 晚酒店如果不在北交大步行圈，1 号“取行李→北京西”时间要加 15–20 分钟。</li>
+<li>锦江之星到夜市 10 分钟车程；到机场 40 分钟；早上隆兴寺步行 0.3km。</li>
+</ul>
+<p><a id="m6"></a></p>
+<h2 id="6">6. 正定夜市/美食</h2>
+<ul>
+<li><strong>夜市</strong>：正定小商品夜市，华安西路 37 号；17:30–24:00；<strong>4 楼停车场</strong>俯拍全景 [7]。</li>
+<li><strong>正定古城内</strong>：郝家排骨、马家鸡、崩肝、热切丸子、正定八大碗、饸饹、烧麦。</li>
+<li><strong>北京学校附近午饭</strong>：<strong>潇湘阁（枫蓝国际购物中心店）</strong>，西直门北大街 32 号枫蓝国际 2 层 210；人均约 ¥78；对象想吃；<strong>2 人点单：小炒黄牛肉/小炒肉 + 莴笋丝 + 豆皮 + 2 碗米饭</strong>；点微辣/免辣；备选北平盛世（交大东路 25 号）、南京大牌档（西直门凯德店）。</li>
+<li><strong>31 晚夜宵</strong>：西直门凯德 MALL 海底捞/便利店；跨年排队先取号。</li>
+<li><strong>忌口/过敏</strong>：目前未提；如她不吃辣/不吃羊肉/海鲜过敏，点菜前说清。</li>
+</ul>
+<p><a id="m7"></a></p>
+<h2 id="7">7. 拍照/社媒攻略</h2>
+<h3 id="71">7.1 拍照机位/小吃清单</h3>
+<ul>
+<li><strong>什刹海机位</strong>：银锭桥西侧日落逆光；烟袋斜街纵深感；后海湖边栏杆；鼓楼远景。</li>
+<li><strong>正定夜市机位</strong>：夜市旁旋转停车场 4 楼俯拍；手机广角；晚上灯牌做背景。</li>
+<li><strong>正定古城机位</strong>：南城门/城墙、阳和楼、隆兴寺摩尼殿、荣国府宁荣街。</li>
+<li><strong>社媒参考</strong>：小红书“什刹海 不走回头路”路线：西海湿地→烟袋斜街→银锭桥→前海→鼓楼→后海 [12]；正定夜市有“4 楼停车楼俯拍”机位 [13]。平台计数未核实，不写假“推荐次数”。</li>
+<li><strong>拍照时间</strong>：1/1 北京日落约 16:55；16:40 必须结束；2/2 正定下午光线柔和，15:00 后城墙好看但赶飞机。</li>
+</ul>
+<h3>7.2 跨年玩法（西兴隆街/北京坊）</h3>
+<p><img alt="前门西兴隆街" src="travel-assets/beijing-zhengding/photos/xixinglong.jpg"></p>
+<ul>
+<li><b>免费路线</b>：北京坊 → 前门大街 → 大栅栏 → 杨梅竹斜街；西兴隆街咖啡馆/胡同；2027 北京坊“吉羊京彩”1/1 起，跨年夜活动以官方为准 [14][18]。</li>
+<li><b>酒吧</b>：十条 TIAO，西兴隆街 40 号，18:00–02:00；跨年酒单/派对以官方为准 [15]。</li>
+<li><b>派对</b>：门空间 TheDoorSpace，北京坊商业街二期东侧，12/31 22:30–00:30，需票 [16]。</li>
+<li><b>演出</b>：BlueNote Beijing，前门东大街 23 号，22:15 入场/23:00 开演，需票 [17]。</li>
+<li><b>晚餐</b>：北平花园（北京坊西区 5 号楼 4 层，11:00–02:00）；跨年夜先吃饭再喝酒。</li>
+<li><b>取舍</b>：想蹦迪/看演出就提前买门空间或 BlueNote 的票；不想买票就走“北京坊+西兴隆街+前门”免费路线。23:30 后打车难，提前定回酒店车。</li>
+</ul>
+<h3 id="73">7.3 每个人着装/拍照推荐</h3>
+<p><b>按最新预报更正：</b>31 晚体感 -16°C、1/1 最低 -14°C。下面“呢大衣/短靴”改为“长款羽绒+保暖内衣+加绒裤+帽子/手套/暖宝宝”优先；呢大衣只在室内/短时拍照外层。</p>
+<p>按 2 人、31 晚跨年 + 1/1 北京 + 1/2 正定；北京约 -2/-12°C，正定约 1/-8°C，机场风大。不评价身材、不假设身高体重；以保暖、防滑、能走 1 万步为先。</p>
+<h4>你（北交大学生）</h4>
+<ul>
+<li><b>31 晚跨年</b>：黑色/深灰呢大衣或短羽绒 + 深灰高领毛衣 + 黑色直筒裤 + 黑色防滑短靴/运动鞋；小斜挎包；可选红围巾做照片点缀。酒吧/北京坊室内热，内搭别太厚。</li>
+<li><b>1/1 北京</b>：深色羽绒或呢大衣 + 灰色卫衣/毛衣 + 黑裤 + 白/黑运动鞋；小斜挎；围巾/手套。走北交大、鲁迅博物馆、什刹海，别背大双肩挡镜头。</li>
+<li><b>1/2 正定</b>：深色大衣 + 深色针织 + 深棕/黑休闲裤 + 防滑运动鞋；进隆兴寺不穿拖鞋/短裤，拍照前把外套拉链/围巾整理好。</li>
+<li><b>拍照位</b>：北交大图书馆/南门侧身插兜；什刹海银锭桥站她侧后半步、看湖或看她；北京坊灯牌前拿热饮；正定南城门/荣国府红墙前站画面三分之一处。别正对镜头“罚站”。</li>
+</ul>
+<h4>对象（20 岁，大三）</h4>
+<ul>
+<li><b>31 晚跨年</b>：米白/燕麦色呢大衣 + 黑色高领针织 + 黑色/酒红针织裙 + 加绒打底裤 + 平底短靴；小斜挎包；红围巾/贝雷帽。跨年走动多，<b>不要高跟鞋</b>。</li>
+<li><b>1/1 北京</b>：浅色羽绒/呢大衣 + 白色高领 + 蓝色牛仔裤或黑裙+保暖打底 + 白/黑平底运动鞋/短靴；围巾。和你的深色外套形成黑白/深浅对比。</li>
+<li><b>1/2 正定</b>：驼色或酒红大衣 + 白色内搭 + 长裙/直筒裤 + 平底短靴；进寺院不露肩、不穿短裙/拖鞋；围巾选米白或红。</li>
+<li><b>拍照位</b>：银锭桥西侧日落逆光、回头；北京坊/前门灯牌侧脸；北交大图书馆前低头/看侧方；隆兴寺红墙、荣国府宁荣街慢走抓拍。手机在你眼睛/胸口高度，退 1.5–2m。</li>
+</ul>
+<h4>情侣合照/避雷</h4>
+<ul>
+<li><b>配色</b>：你黑/深灰，她米白/驼/酒红，共用一个红色单品；不要穿成同色同款。</li>
+<li><b>姿势</b>：一前一后、侧身、看对方/看远处；走起来抓拍；不要两人并排正对镜头站直。</li>
+<li><b>避雷</b>：高跟鞋、新鞋磨脚、大包挡镜头、浅色鞋踩雪水、室内太厚进屋出汗；带暖宝宝/充电宝/纸巾。</li>
+</ul>
+<h3 id="74">7.4 买捏捏（已提前）</h3>
+<ul>
+<li><b>谁/何时</b>：<b>你</b>这两天提前去凯德 MALL 5F 目池便利买；1 号不再绕。</li>
+<li><b>店</b>：Moochee 目池便利，凯德 MALL 西直门 5F；捏捏、毛绒、盲盒；从潇湘阁（枫蓝国际）打车 5–10 分钟。</li>
+<li><b>1 号</b>：午饭后直接去什刹海，13:20–16:40；如果提前没买到，13:00–13:40 再补。</li>
+<li><b>怎么买</b>：先摸手感/看回弹，再挑 1–2 个小的；别买大件，晚上还要去正定、2 号要带行李。</li>
+<li><b>备选</b>：想自己动手做捏捏，海淀世纪金源 5F 有捏捏 DIY，但离路线远，需另加约 1 小时；这次不排进主线。</li>
+<li><b>提前买建议</b>：先摸手感/看回弹，挑 1–2 个小的；别买大件；买完放背包，别影响 1 号行李。</li>
+</ul>
+<a id="m8"></a>
+<h2 id="8">8. 交通与行李</h2>
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>方式</th>
+<th>时间/价格</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北京朝阳站→北交大附近</td>
+<td>打车</td>
+<td>35–50 分钟；约 ¥80–120</td>
+<td>2 人带行李；晚上地铁绕</td>
+</tr>
+<tr>
+<td>北交大→鲁迅博物馆</td>
+<td>打车</td>
+<td>10–15 分钟</td>
+<td>地铁 2 号线阜成门站备选</td>
+</tr>
+<tr>
+<td>鲁迅博物馆→学校附近</td>
+<td>打车</td>
+<td>10–15 分钟</td>
+<td>午饭在交大东路</td>
+</tr>
+<tr>
+<td>学校附近→什刹海</td>
+<td>打车</td>
+<td>20 分钟</td>
+<td>地铁 8 号线什刹海站 A2 备选</td>
+</tr>
+<tr>
+<td>什刹海→酒店→北京西</td>
+<td>打车</td>
+<td>20+20 分钟</td>
+<td>取行李；17:15 前上出租车</td>
+</tr>
+<tr>
+<td>北京西→石家庄</td>
+<td><strong>T555</strong></td>
+<td>19:14–20:37；硬座约 ¥43.5/人</td>
+<td>票面为准 [1]</td>
+</tr>
+<tr>
+<td>石家庄站→正定酒店</td>
+<td>打车</td>
+<td>30–40 分钟；约 ¥50–70</td>
+<td>18km</td>
+</tr>
+<tr>
+<td>酒店→正定夜市</td>
+<td>打车</td>
+<td>10 分钟</td>
+<td>21:35 到</td>
+</tr>
+<tr>
+<td>酒店→正定机场</td>
+<td>打车</td>
+<td>35–45 分钟；约 ¥80–100</td>
+<td>27km；16:20 前上车</td>
+</tr>
+<tr>
+<td>机场</td>
+<td>航班</td>
+<td>19:30</td>
+<td>建议 17:30 前到机场 [9]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>行李：</strong>
+- 31 晚：大行李放酒店；1 号只带小包去校园/博物馆/什刹海。
+- 1 号上午退房，<strong>行李寄存酒店</strong>；16:50 回来取，别带到什刹海。
+- 充电宝、身份证、车票/机票确认单放随身包；液体/药品随身。</p>
+<p><a id="m9"></a></p>
+<h2 id="9">9. 预算</h2>
+<blockquote>
+<p>2 人，31 晚+1 晚；机票按已购/另计，不放进本表；住宿你已订，按实际价格替换。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>2 人合计</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T555 北京西→石家庄</td>
+<td>¥87–100</td>
+<td>硬座约 ¥43.5/人 [1]</td>
+</tr>
+<tr>
+<td>北京打车（31晚+1号+送站）</td>
+<td>¥260–350</td>
+<td>朝阳站→学校、学校→博物馆、什刹海→北京西</td>
+</tr>
+<tr>
+<td>正定打车（站→酒店→夜市→机场）</td>
+<td>¥200–280</td>
+<td>石家庄站→正定、夜市往返、机场</td>
+</tr>
+<tr>
+<td>1/1 午饭（潇湘阁）</td>
+<td>¥160–220</td>
+<td>2 人；人均约 ¥78</td>
+</tr>
+<tr>
+<td>1/1 夜市晚餐</td>
+<td>¥100–160</td>
+<td>2 人分着吃；人均 ¥50–80</td>
+</tr>
+<tr>
+<td>2/2 正定午餐</td>
+<td>¥100–160</td>
+<td>排骨/八大碗/饸饹</td>
+</tr>
+<tr>
+<td>门票：隆兴寺+荣国府</td>
+<td>¥180</td>
+<td>50+40×2 人 [4][5]</td>
+</tr>
+<tr>
+<td>酒店 31 晚 + 1 晚</td>
+<td>按已订</td>
+<td>替换实际房价</td>
+</tr>
+<tr>
+<td>备用/零食/寄存</td>
+<td>¥150–250</td>
+<td>跨年/节假日</td>
+</tr>
+<tr>
+<td><strong>合计（不含住宿/机票）</strong></td>
+<td><strong>约 ¥1,260–1,620</strong></td>
+<td>人均约 ¥630–810；按舒适档估</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>1/1 午饭选潇湘阁；按实际账单替换。</li>
+<li>机场大巴/打车价格以现场为准；节假日打车可能加价。</li>
+</ul>
+<p><a id="m10"></a></p>
+<h2 id="10">10. 安全</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>这趟的暴露</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人群/治安</td>
+<td>跨年、什刹海、正定夜市人多</td>
+<td>手机/钱包放前袋；包不离身；不跟拉客；约好走散集合点</td>
+</tr>
+<tr>
+<td>冬季</td>
+<td>北京 1/1 约 -3.7/-14.1°C；正定约 0.7/-9.3°C；31晚体感 -16°C；机场风大 [10]</td>
+<td>羽绒服、帽子、手套、暖宝宝；室外不超过 1.5h 进室内</td>
+</tr>
+<tr>
+<td>冰面/水边</td>
+<td>什刹海湖边/后海</td>
+<td>不踩冰面、不翻护栏；晚上不靠近水边</td>
+</tr>
+<tr>
+<td>铁路/机场</td>
+<td>1/1 19:14 T555；1/2 19:30 航班</td>
+<td>1/1 17:45 到北京西；1/2 16:20 上车去机场；留 1.5–2h</td>
+</tr>
+<tr>
+<td>火灾/住宿</td>
+<td>酒店/夜市</td>
+<td>确认消防通道；酒店禁烟；不把行李堵门口</td>
+</tr>
+<tr>
+<td>健康</td>
+<td>冷/辣/油腻</td>
+<td>带肠胃药/感冒药；夜市少买多吃；忌口说清</td>
+</tr>
+<tr>
+<td>恐怖主义/地区局势</td>
+<td>国内城市，无具体可信威胁；不放松</td>
+<td>不传谣；遇可疑物/行为远离并报警；紧急 110/119/120/122</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>医疗急救 120；报警 110；火警 119；交通事故 122。</li>
+<li>酒店地址/行程发给家人；2 人互相共享位置。</li>
+</ul>
+<p><a id="m11"></a></p>
+<h2 id="11">11. 出发前检查</h2>
+<ul>
+<li>[ ] 12/31 北京朝阳站接站时间，酒店名/地址发我后替换</li>
+<li>[ ] 31 晚酒店确认：入住时间、能否寄存行李、退房时间</li>
+<li>[ ] 1 号午饭潇湘阁：订位/取号，确认 12:00 到店/人数；点微辣/免辣</li>
+<li>[ ] 鲁迅博物馆 1/1 开放/入馆要求确认</li>
+<li>[ ] T555 票面：北京西 19:14，20:37 石家庄；身份证/电子票</li>
+<li>[ ] 正定锦江之星确认：1/1 入住、2 号寄存、机场打车</li>
+<li>[ ] 1/2 航班 19:30：值机/行李/登机口；17:30 前到机场</li>
+<li>[ ] 隆兴寺/荣国府购票/开放时间；学生证/身份证</li>
+<li>[ ] 天气：1/1、1/2 出发前再查；羽绒服/手套/暖宝宝</li>
+<li>[ ] 充电宝、身份证、常用药、现金/二维码</li>
+<li>[ ] 2 号送机后你的返程方案（未提，先不排）</li>
+</ul>
+<p><a id="m12"></a></p>
+<h2 id="12">12. 来源</h2>
+<ol>
+<li>T555 北京西→石家庄 19:14/20:37（以票面为准）：https://www.gaotie.com.cn/lieche/beijingxi-shijiazhuang-page3.html</li>
+<li>北京鲁迅博物馆（免费/开放/闭馆）：http://luxunmuseum.com.cn/ ；https://s.visitbeijing.com.cn/attraction/120369</li>
+<li>北京交通大学校园风光：https://bjtu.edu.cn/xxgk/xyfg/index.htm</li>
+<li>正定隆兴寺（门票/景点）：http://www.longxingsi.com.cn/product/13/</li>
+<li>正定荣国府（门票/开放）：https://m.ctrip.com/webapp/you/sight/2581/9646.html</li>
+<li>正定小商品夜市（地址/营业）：https://baike.baidu.com/item/%E6%AD%A3%E5%AE%9A%E5%B0%8F%E5%95%86%E5%93%81%E5%A4%9C%E5%B8%82/64399912</li>
+<li>正定小商品夜市（华安西路37号/17:30–24:00）：https://maps.apple.com/place?place-id=H2710I3F9268D9ADF9B</li>
+<li>锦江之星（正定古城隆兴寺历史文化街店）：https://hotel.bestwehotel.com/HotelDetail/?hotelId=JJJD1690291</li>
+<li>正定机场/古城距离：https://www.029558.com/content/detail/32961</li>
+<li>北京天气（查询 2026-12-28，Open-Meteo）：https://api.open-meteo.com/</li>
+<li>潇湘阁（枫蓝国际购物中心店，西直门北大街32号2层210）：https://www.xiaohongshu.com/discovery/item/694a63db000000001b020ec7</li>
+<li>什刹海拍照路线参考：https://tw.trip.com/moments/detail/beijing-1-147345213/</li>
+<li>正定夜市拍照/夜市介绍：https://www.xiaohongshu.com/discovery/item/69528478000000002102b226</li>
+<li>北京日报：前门西兴隆街（2026-12-14）：https://www.bjd.com.cn/jbw/baike/zw/2026/12/14/12066883.shtml</li>
+<li>十条 TIAO：西兴隆街40号/18:00–02:00：https://baike.baidu.com/item/%E5%8D%81%E6%9D%A1TIAO/68400371</li>
+<li>门空间 TheDoorSpace 2027 跨年倒计时：https://huodong.com/event/detail/btsruz</li>
+<li>BlueNote Beijing 霓好2027新年音乐会：https://m.weibo.cn/status/5375362523468773</li>
+<li>北京坊 2027 新春文化坊会（元旦启序）：https://item.btime.com/f763jpnkdkh9vgr0g3e3jv22l22?page=1</li>
+<li>Moochee 目池便利（凯德MALL西直门5F，捏捏/毛绒/盲盒）：https://www.xiaohongshu.com/discovery/item/688b2a750000000025010d7f</li>
+<li>北京保利跨年盛典（北京坊 C1，22:30，票价/票务）：https://www.kankanpiao.com/event/442887368</li>
+<li>门空间 TheDoorSpace 2027 跨年狂欢（北京坊，22:30–00:30）：https://m.damai.cn/shows/item.html?itemId=1096988794340</li>
+<li>BlueNote 霓好 2027 新年音乐会（前门东大街23号）：https://m.weibo.cn/status/5375362523468773</li>
+<li>朗姿 LANCY 长巷里·西兴隆街 欢聚客厅（12/15–1/15，10:00–21:00）：https://weibo.com/2/detail/5377924162388121</li>
+<li>德云社三庆园 2026.12.31–2027.1.3（前门大栅栏街18号）：https://www.youyanchu.com/yanchu/s19bk2c1c.html</li>
+</ol>
+<blockquote>
+<p>图片：<code>travel-assets/beijing-zhengding/photos/SOURCES.md</code>；许可未逐张核实，仅个人行程参考。</p>
+</blockquote></div>
+</main>
+<button id="toTop" title="返回顶部">↑ 顶部</button>
+<div class="modal" id="mapModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head"><span>🗺️ 互动地图</span><button id="mapClose" type="button">关闭 ✕</button></div>
+    <iframe id="mapFrame" title="互动地图" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;北京 + 正定 · 3 天 2 晚&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.css&quot;&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#1f2937;font:14px/1.5 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Microsoft YaHei&quot;,sans-serif}
+header{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 18px;background:#fff;border-bottom:1px solid #dbe3ec}
+header h1{margin:0;font-size:19px;line-height:1.3}
+header p{margin:3px 0 0;color:#64748b;font-size:12px}
+header .back{color:#1d4ed8;text-decoration:none;font-size:14px;white-space:nowrap}
+#layout{display:grid;grid-template-columns:310px 1fr;height:calc(100vh - 76px);min-height:520px}
+#side{overflow:auto;border-right:1px solid #dbe3ec;background:#fff;padding:12px}
+.controls{position:sticky;top:-12px;z-index:5;margin:-12px -12px 8px;padding:12px;background:#fff;border-bottom:1px solid #e2e8f0}
+#search{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;font-size:14px;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;margin-bottom:7px}
+.filters label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:#475569;margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
+.dot.main{background:#2563eb}.dot.backup{background:#d97706}.dot.optional{background:#047857}
+.line{display:inline-block;width:20px;height:0;border-top:3px solid #2563eb}
+.line.car{border-color:#d97706;border-top-style:solid}
+.line.foot{border-color:#2563eb;border-top-style:dashed}
+.line.train{border-color:#7c3aed;border-top-style:dashed}
+.line.flight{border-color:#64748b;border-top-style:dotted}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:6px 9px;font-size:12px;cursor:pointer}
+.actions button:hover{border-color:#93c5fd;background:#eff6ff}
+.poi{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;text-align:left}
+.poi:hover{border-color:#93c5fd;background:#eff6ff}
+.poi span{font-size:14px}.poi small{font-size:11px;color:#64748b;margin-top:2px}
+.poi[data-kind=&quot;backup&quot;]{border-left:4px solid #d97706}
+.poi[data-kind=&quot;optional&quot;]{border-left:4px solid #047857}
+.poi[data-kind=&quot;main&quot;]{border-left:4px solid #2563eb}
+#map{height:100%;width:100%}
+.popup-image{display:block;max-width:220px;max-height:140px;object-fit:cover;border-radius:6px;margin:7px 0 4px}
+footer{padding:9px 18px;color:#64748b;font-size:12px;background:#fff;border-top:1px solid #dbe3ec}
+@media(max-width:760px){
+  #layout{grid-template-columns:1fr;grid-template-rows:280px 1fr;height:auto}
+  #side{border-right:0;border-bottom:1px solid #dbe3ec;max-height:280px}
+  #map{height:70vh;min-height:430px}
+  header{align-items:flex-start}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;div&gt;&lt;h1&gt;北京 + 正定 · 3 天 2 晚&lt;/h1&gt;&lt;p&gt;2026-12-31–2027-01-02 · 2 人&lt;/p&gt;&lt;/div&gt;
+  &lt;/header&gt;
+&lt;div id=&quot;layout&quot;&gt;
+  &lt;aside id=&quot;side&quot;&gt;
+    &lt;div class=&quot;controls&quot;&gt;
+      &lt;input id=&quot;search&quot; type=&quot;search&quot; placeholder=&quot;搜索地点/路线...&quot; autocomplete=&quot;off&quot;&gt;
+      &lt;div class=&quot;filters&quot;&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; data-kind=&quot;main&quot; checked&gt; 主线&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; data-kind=&quot;backup&quot; checked&gt; 备选&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; data-kind=&quot;optional&quot; checked&gt; 可选&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;legend&quot;&gt;
+        &lt;span&gt;&lt;i class=&quot;dot main&quot;&gt;&lt;/i&gt;主线点&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;dot backup&quot;&gt;&lt;/i&gt;备选点&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;dot optional&quot;&gt;&lt;/i&gt;可选点&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;line foot&quot;&gt;&lt;/i&gt;步行&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;line car&quot;&gt;&lt;/i&gt;车行&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;line train&quot;&gt;&lt;/i&gt;城际&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;line flight&quot;&gt;&lt;/i&gt;航班&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;actions&quot;&gt;
+        &lt;button id=&quot;fitAll&quot; type=&quot;button&quot;&gt;适应全部&lt;/button&gt;
+        &lt;button id=&quot;fitVisible&quot; type=&quot;button&quot;&gt;适应筛选&lt;/button&gt;
+        &lt;button id=&quot;clearSearch&quot; type=&quot;button&quot;&gt;清空搜索&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;poiList&quot;&gt;&lt;/div&gt;
+  &lt;/aside&gt;
+  &lt;div id=&quot;map&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;footer&gt;离线请用 KML/GPX 导入 Organic Maps / Google Earth；本页地图需要联网加载底图（可在左上角切换底图）。 · 路线为示意，实际导航请用 Google Maps / Apple Maps。&lt;/footer&gt;
+&lt;script src=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(function(){
+  const data = {&quot;type&quot;: &quot;FeatureCollection&quot;, &quot;features&quot;: [{&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [116.508, 39.944]}, &quot;properties&quot;: {&quot;name&quot;: &quot;北京朝阳站&quot;, &quot;description&quot;: &quot;12/31 20:35 到达&quot;, &quot;day&quot;: &quot;D0&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [116.3428, 39.9523]}, &quot;properties&quot;: {&quot;name&quot;: &quot;北交大/酒店&quot;, &quot;description&quot;: &quot;31晚住宿、1号上午校园&quot;, &quot;day&quot;: &quot;D1&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [116.3587, 39.9258]}, &quot;properties&quot;: {&quot;name&quot;: &quot;北京鲁迅博物馆&quot;, &quot;description&quot;: &quot;1号 9:45–11:15；免费&quot;, &quot;day&quot;: &quot;D1&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [116.383, 39.94]}, &quot;properties&quot;: {&quot;name&quot;: &quot;什刹海/银锭桥&quot;, &quot;description&quot;: &quot;1号 13:20–16:40；日落&quot;, &quot;day&quot;: &quot;D1&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [116.322, 39.895]}, &quot;properties&quot;: {&quot;name&quot;: &quot;北京西站&quot;, &quot;description&quot;: &quot;1号 19:14 T555&quot;, &quot;day&quot;: &quot;D1&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.485, 38.037]}, &quot;properties&quot;: {&quot;name&quot;: &quot;石家庄站&quot;, &quot;description&quot;: &quot;1号 20:37 到达&quot;, &quot;day&quot;: &quot;D2&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.5538, 38.1616]}, &quot;properties&quot;: {&quot;name&quot;: &quot;正定小商品夜市&quot;, &quot;description&quot;: &quot;1号晚；17:30–24:00&quot;, &quot;day&quot;: &quot;D2&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.576, 38.137]}, &quot;properties&quot;: {&quot;name&quot;: &quot;锦江之星（正定古城隆兴寺历史文化街店）&quot;, &quot;description&quot;: &quot;1号晚住宿；燕赵南大街85号&quot;, &quot;day&quot;: &quot;D2&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.575, 38.145]}, &quot;properties&quot;: {&quot;name&quot;: &quot;隆兴寺&quot;, &quot;description&quot;: &quot;2号上午；50元&quot;, &quot;day&quot;: &quot;D3&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.575, 38.132]}, &quot;properties&quot;: {&quot;name&quot;: &quot;荣国府&quot;, &quot;description&quot;: &quot;2号上午；40元&quot;, &quot;day&quot;: &quot;D3&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.57, 38.128]}, &quot;properties&quot;: {&quot;name&quot;: &quot;正定南城门/城墙&quot;, &quot;description&quot;: &quot;2号午后；免费&quot;, &quot;day&quot;: &quot;D3&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [114.697, 38.281]}, &quot;properties&quot;: {&quot;name&quot;: &quot;石家庄正定国际机场&quot;, &quot;description&quot;: &quot;2号 19:30 航班；约17:00到&quot;, &quot;day&quot;: &quot;D3&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;LineString&quot;, &quot;coordinates&quot;: [[116.508, 39.944], [116.3428, 39.9523]]}, &quot;properties&quot;: {&quot;name&quot;: &quot;D0 朝阳站→北交大&quot;, &quot;mode&quot;: &quot;car&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;LineString&quot;, &quot;coordinates&quot;: [[116.3428, 39.9523], [116.3587, 39.9258], [116.383, 39.94], [116.322, 39.895]]}, &quot;properties&quot;: {&quot;name&quot;: &quot;D1 北交大→鲁迅博物馆→什刹海→北京西&quot;, &quot;mode&quot;: &quot;car&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;LineString&quot;, &quot;coordinates&quot;: [[116.322, 39.895], [114.485, 38.037], [114.5538, 38.1616], [114.576, 38.137]]}, &quot;properties&quot;: {&quot;name&quot;: &quot;D1 北京西→石家庄→正定夜市→酒店&quot;, &quot;mode&quot;: &quot;train&quot;, &quot;kind&quot;: &quot;main&quot;}}, {&quot;type&quot;: &quot;Feature&quot;, &quot;geometry&quot;: {&quot;type&quot;: &quot;LineString&quot;, &quot;coordinates&quot;: [[114.576, 38.137], [114.575, 38.145], [114.575, 38.132], [114.57, 38.128], [114.697, 38.281]]}, &quot;properties&quot;: {&quot;name&quot;: &quot;D3 酒店→隆兴寺→荣国府→南城门→机场&quot;, &quot;mode&quot;: &quot;car&quot;, &quot;kind&quot;: &quot;main&quot;}}]};
+  const map = L.map(&#x27;map&#x27;, {zoomControl:true}).setView([20, 0], 2);
+  const mainTiles = L.tileLayer(&quot;https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png&quot;, {maxZoom: 19, attribution: &quot;&amp;copy; &lt;a href=\&quot;https://www.openstreetmap.org/copyright\&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&quot;});
+  mainTiles.addTo(map);
+  const tileOptions = {
+    &#x27;OSM HOT（默认）&#x27;: mainTiles,
+    &#x27;CARTO 轻色&#x27;: L.tileLayer(&#x27;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&#x27;, {
+      maxZoom: 20, attribution: &#x27;&amp;copy; OpenStreetMap contributors &amp;copy; CARTO&#x27;
+    }),
+    &#x27;Esri 街道&#x27;: L.tileLayer(&#x27;https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}&#x27;, {
+      maxZoom: 19, attribution: &#x27;Tiles &amp;copy; Esri&#x27;
+    })
+  };
+  L.control.layers(tileOptions, null, {position: &#x27;topleft&#x27;, collapsed: true}).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+
+  // Leaflet fullscreen control
+  const Fullscreen = L.Control.extend({
+    options: {position: &#x27;topright&#x27;},
+    onAdd: function(){
+      const div = L.DomUtil.create(&#x27;div&#x27;, &#x27;leaflet-bar&#x27;);
+      const a = L.DomUtil.create(&#x27;a&#x27;, &#x27;&#x27;, div);
+      a.innerHTML = &#x27;⛶&#x27;; a.title = &#x27;全屏&#x27;; a.href = &#x27;#&#x27;;
+      L.DomEvent.on(a, &#x27;click&#x27;, function(e){
+        L.DomEvent.stopPropagation(e);
+        const el = document.getElementById(&#x27;map&#x27;);
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (el.requestFullscreen) el.requestFullscreen();
+        setTimeout(() =&gt; map.invalidateSize(), 250);
+      });
+      return div;
+    }
+  });
+  new Fullscreen().addTo(map);
+
+  const kindColors = {main: &#x27;#2563eb&#x27;, backup: &#x27;#d97706&#x27;, optional: &#x27;#047857&#x27;};
+  const modeColors = {foot: &#x27;#2563eb&#x27;, car: &#x27;#d97706&#x27;, train: &#x27;#7c3aed&#x27;, flight: &#x27;#64748b&#x27;};
+  const points = [];
+  const routes = [];
+  const list = document.getElementById(&#x27;poiList&#x27;);
+
+  function esc(s){ return String(s == null ? &#x27;&#x27; : s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, c =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c])); }
+  function kindOf(p){ return [&#x27;main&#x27;,&#x27;backup&#x27;,&#x27;optional&#x27;].includes(p.kind) ? p.kind : &#x27;main&#x27;; }
+  function pointPopup(p){
+    let h = &#x27;&lt;b&gt;&#x27; + esc(p.name) + &#x27;&lt;/b&gt;&#x27;;
+    if (p.description) h += &#x27;&lt;br&gt;&#x27; + esc(p.description);
+    if (p.image) h += &#x27;&lt;br&gt;&lt;img class=&quot;popup-image&quot; src=&quot;&#x27; + esc(p.image) + &#x27;&quot; alt=&quot;&#x27; + esc(p.name) + &#x27;&quot;&gt;&#x27;;
+    h += &#x27;&lt;br&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;https://www.google.com/maps/search/?api=1&amp;query=&#x27; + p.lat + &#x27;,&#x27; + p.lon + &#x27;&quot;&gt;在 Google Maps 打开&lt;/a&gt;&#x27;;
+    if (p.link) h += &#x27; · &lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;&#x27; + esc(p.link) + &#x27;&quot;&gt;更多信息&lt;/a&gt;&#x27;;
+    return h;
+  }
+  function routePopup(p){
+    const modeName = {foot: &#x27;步行&#x27;, car: &#x27;车行&#x27;, train: &#x27;城际&#x27;, flight: &#x27;航班&#x27;}[p.mode] || &#x27;车行&#x27;;
+    return &#x27;&lt;b&gt;&#x27; + esc(p.name || &#x27;Route&#x27;) + &#x27;&lt;/b&gt;&lt;br&gt;&#x27; + esc(p.description || &#x27;&#x27;) +
+      &#x27;&lt;br&gt;方式：&#x27; + modeName + &#x27;（示意）&#x27; +
+      &#x27;&lt;br&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;https://www.google.com/maps/&quot;&gt;打开 Google Maps&lt;/a&gt;&#x27;;
+  }
+
+  data.features.forEach(feature =&gt; {
+    const g = feature.geometry || {}, p = feature.properties || {};
+    const kind = kindOf(p);
+    if (g.type === &#x27;Point&#x27;) {
+      const [lon, lat] = g.coordinates || [0, 0];
+      const marker = L.circleMarker([lat, lon], {
+        radius: 8, color: &#x27;#fff&#x27;, weight: 2, fillColor: kindColors[kind], fillOpacity: 1
+      }).bindPopup(pointPopup({...p, lat, lon}));
+      marker._kind = kind;
+      marker._search = (String(p.name || &#x27;&#x27;) + &#x27; &#x27; + String(p.description || &#x27;&#x27;)).toLowerCase();
+      marker._lat = lat; marker._lon = lon;
+      points.push({marker, p, kind, name: p.name || &#x27;Point&#x27;, day: p.day || &#x27;&#x27;, search: marker._search});
+    } else if (g.type === &#x27;LineString&#x27; || g.type === &#x27;MultiLineString&#x27;) {
+      const lines = g.type === &#x27;MultiLineString&#x27; ? g.coordinates : [g.coordinates];
+      lines.forEach(coords =&gt; {
+        const latlngs = (coords || []).map(c =&gt; [c[1], c[0]]);
+        const line = L.polyline(latlngs, {
+          color: modeColors[p.mode] || &#x27;#d97706&#x27;, weight: 4, opacity: .8,
+          dashArray: p.mode === &#x27;foot&#x27; ? &#x27;6 8&#x27; : (p.mode === &#x27;train&#x27; ? &#x27;10 8&#x27; : (p.mode === &#x27;flight&#x27; ? &#x27;2 8&#x27; : null))
+        }).bindPopup(routePopup(p));
+        line._kind = kind;
+        line._search = (String(p.name || &#x27;&#x27;) + &#x27; &#x27; + String(p.description || &#x27;&#x27;)).toLowerCase();
+        routes.push({layer: line, kind, search: line._search, name: p.name || &#x27;Route&#x27;});
+      });
+    }
+  });
+
+  points.forEach((pt, idx) =&gt; {
+    const btn = document.createElement(&#x27;button&#x27;);
+    btn.type = &#x27;button&#x27;; btn.className = &#x27;poi&#x27;; btn.dataset.kind = pt.kind;
+    btn.innerHTML = &#x27;&lt;span&gt;&#x27; + esc(pt.name) + &#x27;&lt;/span&gt;&#x27; + (pt.day ? &#x27;&lt;small&gt;&#x27; + esc(pt.day) + &#x27;&lt;/small&gt;&#x27; : &#x27;&#x27;);
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      map.setView([pt.marker._lat, pt.marker._lon], 13, {animate:true});
+      pt.marker.openPopup();
+    });
+    list.appendChild(btn);
+    pt.btn = btn;
+  });
+
+  function filters(){
+    const checked = {};
+    document.querySelectorAll(&#x27;.filters input&#x27;).forEach(inp =&gt; checked[inp.dataset.kind] = inp.checked);
+    return {checked, q: document.getElementById(&#x27;search&#x27;).value.trim().toLowerCase()};
+  }
+  function visible(pt, f){ return f.checked[pt.kind] &amp;&amp; (!f.q || pt.search.includes(f.q)); }
+  function applyFilters(){
+    const f = filters();
+    points.forEach(pt =&gt; {
+      const show = visible(pt, f);
+      if (show &amp;&amp; !map.hasLayer(pt.marker)) pt.marker.addTo(map);
+      if (!show &amp;&amp; map.hasLayer(pt.marker)) map.removeLayer(pt.marker);
+      pt.btn.style.display = show ? &#x27;&#x27; : &#x27;none&#x27;;
+    });
+    routes.forEach(r =&gt; {
+      const show = f.checked[r.kind] &amp;&amp; (!f.q || r.search.includes(f.q));
+      if (show &amp;&amp; !map.hasLayer(r.layer)) r.layer.addTo(map);
+      if (!show &amp;&amp; map.hasLayer(r.layer)) map.removeLayer(r.layer);
+    });
+  }
+  function fitPoints(list){
+    if (!list.length) return;
+    const bounds = L.latLngBounds(list.map(pt =&gt; [pt.marker._lat, pt.marker._lon]));
+    map.fitBounds(bounds, {padding:[24,24], maxZoom:14});
+  }
+  document.querySelectorAll(&#x27;.filters input, #search&#x27;).forEach(el =&gt; el.addEventListener(&#x27;input&#x27;, applyFilters));
+  document.getElementById(&#x27;fitAll&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; fitPoints(points));
+  document.getElementById(&#x27;fitVisible&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; fitPoints(points.filter(pt =&gt; {
+    const f = filters(); return visible(pt, f);
+  })));
+  document.getElementById(&#x27;clearSearch&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+    document.getElementById(&#x27;search&#x27;).value = &#x27;&#x27;; applyFilters();
+  });
+  applyFilters();
+  fitPoints(points);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  const mapHref = "travel-plan-beijing-zhengding-20261231-map.html";
+  const sidebarLinks = [...document.querySelectorAll('#sidebar a[data-target]')];
+  const targets = sidebarLinks.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  function setActive(id){
+    sidebarLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+  }, {rootMargin: '-15% 0px -75% 0px', threshold: 0.01});
+  targets.forEach(t => io.observe(t));
+
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+    toTop.style.display = h.scrollTop > 500 ? 'block' : 'none';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  document.getElementById('topToggle').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  const menuToggle = document.getElementById('menuToggle');
+  const overlay = document.getElementById('overlay');
+  function closeMenu(){ document.body.classList.remove('menu-open'); }
+  menuToggle.addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  overlay.addEventListener('click', closeMenu);
+  sidebarLinks.forEach(a => a.addEventListener('click', closeMenu));
+
+  // Turn Markdown "- [ ] " list items into real checkboxes; remember state locally.
+  const keyPrefix = 'travel-task:' + location.pathname + ':';
+  const taskItems = [];
+  document.querySelectorAll('#content li').forEach((li, idx) => {
+    const first = li.firstChild;
+    if (!first || first.nodeType !== Node.TEXT_NODE) return;
+    const m = first.nodeValue.match(/^\[([ xX])\]\s*/);
+    if (!m) return;
+    first.nodeValue = first.nodeValue.slice(m[0].length);
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'task-check';
+    const key = keyPrefix + idx;
+    const stored = localStorage.getItem(key);
+    cb.checked = stored === '1' || (stored === null && m[1].toLowerCase() === 'x');
+    cb.setAttribute('aria-label', '完成：' + li.textContent.trim().slice(0, 80));
+    li.insertBefore(cb, li.firstChild);
+    li.classList.add('task-item');
+    li.classList.toggle('done', cb.checked);
+    li.addEventListener('click', e => {
+      if (e.target.closest('a, input, button')) return;
+      cb.click();
+    });
+    taskItems.push({li, cb, key});
+  });
+  const checkProgress = document.getElementById('checkProgress');
+  const checkBar = document.getElementById('checkBar');
+  const checkPanel = document.querySelector('.checkpanel');
+  function updateCheckUI(){
+    const total = taskItems.length;
+    const done = taskItems.filter(t => t.cb.checked).length;
+    if (checkProgress) checkProgress.textContent = done + ' / ' + total;
+    if (checkBar) { checkBar.max = Math.max(total, 1); checkBar.value = done; }
+    if (checkPanel) checkPanel.style.display = total ? '' : 'none';
+  }
+  taskItems.forEach(({li, cb, key}) => {
+    cb.addEventListener('change', () => {
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+      li.classList.toggle('done', cb.checked);
+      updateCheckUI();
+    });
+  });
+  const checkReset = document.getElementById('checkReset');
+  if (checkReset) checkReset.addEventListener('click', () => {
+    taskItems.forEach(({li, cb, key}) => {
+      localStorage.removeItem(key);
+      cb.checked = false;
+      li.classList.remove('done');
+    });
+    updateCheckUI();
+  });
+  const hideDone = document.getElementById('hideDone');
+  if (hideDone) hideDone.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('hide-done');
+    hideDone.textContent = hidden ? '显示全部' : '隐藏已完成';
+  });
+  updateCheckUI();
+
+  // Embedded budget calculator: open from the sidebar/mobile bar or the Markdown link.
+  const calcModal = document.getElementById('calcModal');
+  function openCalc(){
+    if (!calcModal) return;
+    calcModal.classList.add('open');
+    calcModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeCalc(){
+    if (!calcModal) return;
+    calcModal.classList.remove('open');
+    calcModal.setAttribute('aria-hidden', 'true');
+  }
+  document.querySelectorAll('.calcOpen').forEach(btn => btn.addEventListener('click', openCalc));
+  document.querySelectorAll('a[href="travel-budget-calculator.html"]').forEach(a => a.addEventListener('click', e => {
+    if (!calcModal) return;
+    e.preventDefault();
+    openCalc();
+  }));
+  const calcClose = document.getElementById('calcClose');
+  if (calcClose) calcClose.addEventListener('click', closeCalc);
+  if (calcModal) calcModal.addEventListener('click', e => { if (e.target === calcModal) closeCalc(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCalc(); });
+
+  // Embedded interactive map.
+  const mapModal = document.getElementById('mapModal');
+  function openMap(){
+    if (!mapModal) return;
+    mapModal.classList.add('open');
+    mapModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeMap(){
+    if (!mapModal) return;
+    mapModal.classList.remove('open');
+    mapModal.setAttribute('aria-hidden', 'true');
+  }
+  document.querySelectorAll('.mapOpen').forEach(btn => btn.addEventListener('click', openMap));
+  if (mapHref) {
+    document.querySelectorAll('a[href="' + mapHref + '"]').forEach(a => a.addEventListener('click', e => {
+      if (!mapModal) return;
+      e.preventDefault();
+      openMap();
+    }));
+  }
+  const mapClose = document.getElementById('mapClose');
+  if (mapClose) mapClose.addEventListener('click', closeMap);
+  if (mapModal) mapModal.addEventListener('click', e => { if (e.target === mapModal) closeMap(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMap(); });
+
+  // Click on a picture to open it at full size in a new tab.
+  document.querySelectorAll('#content img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => window.open(img.currentSrc || img.src, '_blank', 'noopener'));
+  });
+})();
+</script>
+</body>
+</html>
